@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    image: ${DOCKER_IMAGE:-proyecto-frontend:latest}
+    container_name: front_web
+    ports:
+      - "80:80"
+    networks:
+      - red_proyecto
+    restart: always
+
+networks:
+  red_proyecto:
+    external: true
+    name: red_proyecto
